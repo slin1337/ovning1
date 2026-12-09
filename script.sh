@@ -1,46 +1,45 @@
 #!/bin/bash
 
-#GREEN='\033[0;32m'
-#YELLOW='\033[0;33m'
-#XX='\033[0m'
+CYAN='\033[0;36m'
+XX='\033[0m'
 
-echo -e "===== System information ====="
+echo -e "${CYAN}[+] ===== System information ===== [+]${XX}"
 uname -a
 echo ""
 
-echo "===== Universiell crontab ====="
+echo -e "${CYAN}[+] ===== Universiell crontab ===== [+]${XX}"
 cat /etc/crontab
 echo ""
 
-echo "===== Lokal användarens crontab ====="
+echo -e "${CYAN}[+] ===== Lokal användarens crontab =====[+]${XX}"
 crontab -l
 echo ""
 
-echo "===== Filer med SUID bit satt ====="
+echo -e "${CYAN}[+] ===== Filer med SUID bit satt =====[+]${XX}"
 find / -perm -u=s -type f 2>/dev/null
 echo ""
 
-echo "===== Filer med GUID bit satt ====="
+echo -e "${CYAN}[+] ===== Filer med GUID bit satt =====[+]${XX}"
 find / -perm -u=g -type f 2>/dev/null | head -n 20
 echo "...Det finns antagligen fler GUID filer att undersöka"
 echo ""
 
-echo "===== Valfri programvara installerad (/opt) ====="
+echo -e "${CYAN}[+] ===== Valfri programvara installerad (/opt) =====[+]${XX}"
 ls /opt
 echo ""
 
-echo "===== Undersöker sudo behörigheter ====="
+echo -e "${CYAN}[+] ===== Undersöker sudo behörigheter =====[+]${XX}"
 sudo -l
 echo ""
 
-echo "===== Användarnamn och grupper ======"
+echo -e "${CYAN}[+] ===== Användarnamn och grupper ======[+]${XX}"
 id
 echo ""
 
-echo "===== Lyssnande portar ======"
+echo -e "${CYAN}[+] ===== Lyssnande portar ======[+]${XX}"
 ps aux | grep LISTEN
 echo ""
 
-echo "===== Kollar användarens .ssh katalog"
+echo -e "${CYAN}[+] ===== Kollar användarens .ssh katalog[+]${XX}"
 ls /home/$USER/.ssh
 echo ""
