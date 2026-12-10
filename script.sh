@@ -37,9 +37,9 @@ id
 echo ""
 
 echo -e "${CYAN}[+] ===== Lyssnande portar ======[+]${XX}"
-ps aux | grep LISTEN
+netstat -ano | grep LISTEN
 echo ""
 
 echo -e "${CYAN}[+] ===== Kollar användarens .ssh katalog[+]${XX}"
-ls /home/$USER/.ssh
+ls $HOME/.ssh
 echo ""
